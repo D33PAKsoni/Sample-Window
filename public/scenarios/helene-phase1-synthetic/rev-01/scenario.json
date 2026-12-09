@@ -1,0 +1,440 @@
+{
+  "schemaVersion": "1.0",
+  "scenarioId": "helene-phase1-synthetic",
+  "revision": "rev-01",
+  "name": "Swannanoa Corridor — Phase 1 Synthetic Tabletop Replay",
+  "description": "Deterministic synthetic post-flood exercise modeling five collected well-water sample batches, two uncertain river/creek crossings, an 80-minute ridge detour, and two labs with four intake times under a 30-hour test-start window.",
+  "timeZone": "America/New_York",
+  "dataTimestamp": "2024-10-18T09:45:00-04:00",
+  "defaultReplayAt": "2024-10-18T10:00:00-04:00",
+  "rules": {
+    "maxHoldingSeconds": 108000,
+    "ruleName": "30-hour bacteriological well-water test-start deadline",
+    "ruleSourceId": "src-nc-slph-memo"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "H1",
+        "label": "Hub H1 (West Ridge)",
+        "kind": "hub",
+        "schematic": { "x": 85, "y": 130 }
+      },
+      {
+        "id": "H2",
+        "label": "Hub H2 (South Valley)",
+        "kind": "hub",
+        "schematic": { "x": 85, "y": 300 }
+      },
+      {
+        "id": "Q",
+        "label": "Quarry Spur (Q)",
+        "kind": "junction",
+        "schematic": { "x": 215, "y": 65 }
+      },
+      {
+        "id": "W",
+        "label": "West Approach (W)",
+        "kind": "junction",
+        "schematic": { "x": 270, "y": 215 }
+      },
+      {
+        "id": "D",
+        "label": "North Detour (D)",
+        "kind": "junction",
+        "schematic": { "x": 425, "y": 70 }
+      },
+      {
+        "id": "E",
+        "label": "East Junction (E)",
+        "kind": "junction",
+        "schematic": { "x": 570, "y": 215 }
+      },
+      {
+        "id": "H3",
+        "label": "Hub H3 (East Basin)",
+        "kind": "hub",
+        "schematic": { "x": 570, "y": 350 }
+      },
+      {
+        "id": "L1",
+        "label": "Lab L1 (Mobile Lab — Synthetic)",
+        "kind": "lab",
+        "schematic": { "x": 730, "y": 140 }
+      },
+      {
+        "id": "L2",
+        "label": "Lab L2 (Regional Lab — Synthetic)",
+        "kind": "lab",
+        "schematic": { "x": 730, "y": 290 }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-H1-W",
+        "from": "H1",
+        "to": "W",
+        "travelSeconds": 600,
+        "geometryRef": "geom:H1-W",
+        "modeledState": "open",
+        "label": "H1 to W (10m)"
+      },
+      {
+        "id": "edge-W-H1",
+        "from": "W",
+        "to": "H1",
+        "travelSeconds": 600,
+        "geometryRef": "geom:W-H1",
+        "modeledState": "open",
+        "label": "W to H1 (10m)"
+      },
+      {
+        "id": "edge-H2-W",
+        "from": "H2",
+        "to": "W",
+        "travelSeconds": 900,
+        "geometryRef": "geom:H2-W",
+        "modeledState": "open",
+        "label": "H2 to W (15m)"
+      },
+      {
+        "id": "edge-W-H2",
+        "from": "W",
+        "to": "H2",
+        "travelSeconds": 900,
+        "geometryRef": "geom:W-H2",
+        "modeledState": "open",
+        "label": "W to H2 (15m)"
+      },
+      {
+        "id": "edge-H3-E",
+        "from": "H3",
+        "to": "E",
+        "travelSeconds": 600,
+        "geometryRef": "geom:H3-E",
+        "modeledState": "open",
+        "label": "H3 to E (10m)"
+      },
+      {
+        "id": "edge-E-H3",
+        "from": "E",
+        "to": "H3",
+        "travelSeconds": 600,
+        "geometryRef": "geom:E-H3",
+        "modeledState": "open",
+        "label": "E to H3 (10m)"
+      },
+      {
+        "id": "edge-W-D",
+        "from": "W",
+        "to": "D",
+        "travelSeconds": 2400,
+        "geometryRef": "geom:W-D",
+        "modeledState": "open",
+        "label": "W to D detour leg (40m)"
+      },
+      {
+        "id": "edge-D-W",
+        "from": "D",
+        "to": "W",
+        "travelSeconds": 2400,
+        "geometryRef": "geom:D-W",
+        "modeledState": "open",
+        "label": "D to W detour leg (40m)"
+      },
+      {
+        "id": "edge-D-E",
+        "from": "D",
+        "to": "E",
+        "travelSeconds": 2400,
+        "geometryRef": "geom:D-E",
+        "modeledState": "open",
+        "label": "D to E detour leg (40m)"
+      },
+      {
+        "id": "edge-E-D",
+        "from": "E",
+        "to": "D",
+        "travelSeconds": 2400,
+        "geometryRef": "geom:E-D",
+        "modeledState": "open",
+        "label": "E to D detour leg (40m)"
+      },
+      {
+        "id": "edge-W-E",
+        "from": "W",
+        "to": "E",
+        "travelSeconds": 600,
+        "geometryRef": "geom:W-E",
+        "crossingId": "crossing-A",
+        "label": "Crossing A eastbound W to E (10m)"
+      },
+      {
+        "id": "edge-E-W",
+        "from": "E",
+        "to": "W",
+        "travelSeconds": 600,
+        "geometryRef": "geom:E-W",
+        "crossingId": "crossing-A",
+        "label": "Crossing A westbound E to W (10m)"
+      },
+      {
+        "id": "edge-H1-Q",
+        "from": "H1",
+        "to": "Q",
+        "travelSeconds": 600,
+        "geometryRef": "geom:H1-Q",
+        "modeledState": "open",
+        "label": "H1 to Q (10m)"
+      },
+      {
+        "id": "edge-Q-H1",
+        "from": "Q",
+        "to": "H1",
+        "travelSeconds": 600,
+        "geometryRef": "geom:Q-H1",
+        "modeledState": "open",
+        "label": "Q to H1 (10m)"
+      },
+      {
+        "id": "edge-Q-W",
+        "from": "Q",
+        "to": "W",
+        "travelSeconds": 480,
+        "geometryRef": "geom:Q-W",
+        "crossingId": "crossing-B",
+        "label": "Crossing B southbound Q to W (8m)"
+      },
+      {
+        "id": "edge-W-Q",
+        "from": "W",
+        "to": "Q",
+        "travelSeconds": 480,
+        "geometryRef": "geom:W-Q",
+        "crossingId": "crossing-B",
+        "label": "Crossing B northbound W to Q (8m)"
+      },
+      {
+        "id": "edge-E-L1",
+        "from": "E",
+        "to": "L1",
+        "travelSeconds": 600,
+        "geometryRef": "geom:E-L1",
+        "modeledState": "open",
+        "label": "E to L1 (10m)"
+      },
+      {
+        "id": "edge-L1-E",
+        "from": "L1",
+        "to": "E",
+        "travelSeconds": 600,
+        "geometryRef": "geom:L1-E",
+        "modeledState": "open",
+        "label": "L1 to E (10m)"
+      },
+      {
+        "id": "edge-E-L2",
+        "from": "E",
+        "to": "L2",
+        "travelSeconds": 720,
+        "geometryRef": "geom:E-L2",
+        "modeledState": "open",
+        "label": "E to L2 (12m)"
+      },
+      {
+        "id": "edge-L2-E",
+        "from": "L2",
+        "to": "E",
+        "travelSeconds": 720,
+        "geometryRef": "geom:L2-E",
+        "modeledState": "open",
+        "label": "L2 to E (12m)"
+      }
+    ]
+  },
+  "crossings": [
+    {
+      "id": "crossing-A",
+      "label": "Crossing A — Main Corridor Bridge (W–E)",
+      "corridor": "Main Valley Corridor (10m direct vs. 80m ridge detour via D)",
+      "edgeIds": ["edge-W-E", "edge-E-W"],
+      "evidenceIds": ["obs-A-scheduled", "obs-A-aerial"]
+    },
+    {
+      "id": "crossing-B",
+      "label": "Crossing B — Quarry Creek Culvert (Q–W)",
+      "corridor": "Quarry Creek Spur (parallel feeder between H1 and W)",
+      "edgeIds": ["edge-Q-W", "edge-W-Q"],
+      "evidenceIds": ["obs-B-expired"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-nc-slph-memo",
+      "title": "NC State Laboratory of Public Health — Helene Well-Water Testing Schedule Memo",
+      "organization": "North Carolina Department of Health and Human Services (SLPH)",
+      "url": "https://slph.dph.ncdhhs.gov/doc/Memo_to_Submitters_Well_water_Testing_schedule_Helene_12112024.pdf",
+      "dataRights": "Public agency guidance (historical context for 30-hour holding rule; exercise labs/slots are synthetic)",
+      "publishedAt": "2024-12-11T09:00:00-05:00"
+    },
+    {
+      "id": "src-ncdot-bulletin-sim",
+      "title": "Simulated Corridor Maintenance Notice — Main Bridge Scheduled Reopening Check",
+      "organization": "Exercise Road Operations Feed (modeled on NCDOT Swannanoa notice pattern)",
+      "url": "https://www.ncdot.gov/news/press-releases/Pages/2024/2024-12-17-us-70-bridge-swannanoa-reopen.aspx",
+      "dataRights": "Public agency press notice (historical pattern reference; synthetic exercise record)",
+      "publishedAt": "2024-10-17T18:00:00-04:00"
+    },
+    {
+      "id": "src-noaa-overflight-sim",
+      "title": "Post-Storm Aerial Reconnaissance Frame — West-East Span Approach",
+      "organization": "NOAA Emergency Response Imagery (synthetic exercise crop metadata)",
+      "url": "https://www.fisheries.noaa.gov/inport/item/73570/full-list",
+      "dataRights": "CC0-1.0 (NOAA public domain imagery program; visual condition alone is non-authoritative)",
+      "publishedAt": "2024-10-17T20:00:00-04:00"
+    },
+    {
+      "id": "src-county-culvert-log",
+      "title": "County Road Desk Log — Quarry Creek High-Water Check (Expired)",
+      "organization": "County Tabletop Exercise Packet",
+      "url": "https://www.epa.gov/newsreleases/second-epa-mobile-water-laboratory-deployed-north-carolina-assist-communities-impacted",
+      "dataRights": "Synthetic tabletop exercise log",
+      "publishedAt": "2024-10-16T15:30:00-04:00"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-A-scheduled",
+      "sourceId": "src-ncdot-bulletin-sim",
+      "crossingId": "crossing-A",
+      "matchedEdgeIds": ["edge-W-E", "edge-E-W"],
+      "type": "scheduled_notice",
+      "assertion": "scheduled_open",
+      "observedAt": "2024-10-17T17:30:00-04:00",
+      "availableFrom": "2024-10-17T18:00:00-04:00",
+      "reviewState": "reviewed",
+      "summary": "Bulletin lists a planned morning reopening pending bridge engineer clearance; no confirmation notice has been issued as of replay time."
+    },
+    {
+      "id": "obs-A-aerial",
+      "sourceId": "src-noaa-overflight-sim",
+      "crossingId": "crossing-A",
+      "matchedEdgeIds": ["edge-W-E", "edge-E-W"],
+      "type": "aerial_imagery",
+      "assertion": "unclear",
+      "observedAt": "2024-10-17T14:20:00-04:00",
+      "availableFrom": "2024-10-17T20:00:00-04:00",
+      "reviewState": "reviewed",
+      "summary": "Overflight frame shows deck intact with receding shoulder wash; imagery alone cannot establish structural passability."
+    },
+    {
+      "id": "obs-B-expired",
+      "sourceId": "src-county-culvert-log",
+      "crossingId": "crossing-B",
+      "matchedEdgeIds": ["edge-Q-W", "edge-W-Q"],
+      "type": "official_status",
+      "assertion": "closed",
+      "observedAt": "2024-10-16T15:00:00-04:00",
+      "availableFrom": "2024-10-16T15:30:00-04:00",
+      "validFrom": "2024-10-16T15:00:00-04:00",
+      "validUntil": "2024-10-17T18:00:00-04:00",
+      "reviewState": "reviewed",
+      "summary": "Temporary barricade log expired at 18:00 on D-1 with no follow-up field status entry."
+    }
+  ],
+  "batches": [
+    {
+      "id": "B1",
+      "label": "Batch B1 (West Ridge Hub H1)",
+      "pickupNodeId": "H1",
+      "collectedAt": "2024-10-17T05:00:00-04:00",
+      "readyAt": "2024-10-18T09:00:00-04:00",
+      "allowedLabIds": ["L1", "L2"],
+      "capacityUnits": 1
+    },
+    {
+      "id": "B2",
+      "label": "Batch B2 (West Ridge Hub H1)",
+      "pickupNodeId": "H1",
+      "collectedAt": "2024-10-17T05:00:00-04:00",
+      "readyAt": "2024-10-18T09:00:00-04:00",
+      "allowedLabIds": ["L1", "L2"],
+      "capacityUnits": 1
+    },
+    {
+      "id": "B3",
+      "label": "Batch B3 (South Valley Hub H2)",
+      "pickupNodeId": "H2",
+      "collectedAt": "2024-10-17T05:00:00-04:00",
+      "readyAt": "2024-10-18T09:00:00-04:00",
+      "allowedLabIds": ["L1", "L2"],
+      "capacityUnits": 1
+    },
+    {
+      "id": "B4",
+      "label": "Batch B4 (South Valley Hub H2)",
+      "pickupNodeId": "H2",
+      "collectedAt": "2024-10-17T05:00:00-04:00",
+      "readyAt": "2024-10-18T09:00:00-04:00",
+      "allowedLabIds": ["L1", "L2"],
+      "capacityUnits": 1
+    },
+    {
+      "id": "B5",
+      "label": "Batch B5 (East Basin Hub H3)",
+      "pickupNodeId": "H3",
+      "collectedAt": "2024-10-17T04:34:00-04:00",
+      "readyAt": "2024-10-18T09:00:00-04:00",
+      "allowedLabIds": ["L1", "L2"],
+      "capacityUnits": 1
+    }
+  ],
+  "labs": [
+    {
+      "id": "L1",
+      "label": "Lab L1 (Mobile Water Lab — Synthetic)",
+      "nodeId": "L1",
+      "intakeBufferSeconds": 300,
+      "hours": {
+        "opensAt": "2024-10-18T08:00:00-04:00",
+        "closesAt": "2024-10-18T17:00:00-04:00"
+      }
+    },
+    {
+      "id": "L2",
+      "label": "Lab L2 (Regional Intake Lab — Synthetic)",
+      "nodeId": "L2",
+      "intakeBufferSeconds": 300,
+      "hours": {
+        "opensAt": "2024-10-18T08:00:00-04:00",
+        "closesAt": "2024-10-18T17:00:00-04:00"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-L1-1030",
+      "labId": "L1",
+      "testStartAt": "2024-10-18T14:30:00Z",
+      "capacity": 1
+    },
+    {
+      "id": "slot-L1-1040",
+      "labId": "L1",
+      "testStartAt": "2024-10-18T14:40:00Z",
+      "capacity": 2
+    },
+    {
+      "id": "slot-L2-1045",
+      "labId": "L2",
+      "testStartAt": "2024-10-18T14:45:00Z",
+      "capacity": 2
+    },
+    {
+      "id": "slot-L2-1200",
+      "labId": "L2",
+      "testStartAt": "2024-10-18T16:00:00Z",
+      "capacity": 1
+    }
+  ]
+}
